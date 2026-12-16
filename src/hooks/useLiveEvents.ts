@@ -13,7 +13,10 @@ export function useLiveEvents(token: string | null, siteId: string | null) {
 
   // the connection survives a site switch, so handlers read the site from a ref
   const siteRef = useRef<string | null>(siteId)
-  siteRef.current = siteId
+
+  useEffect(() => {
+    siteRef.current = siteId
+  }, [siteId])
 
   useEffect(() => {
     if (!token) return
